@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Discipline Mode</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%230a0a0a' width='192' height='192'/><text x='96' y='140' font-size='120' font-weight='bold' fill='%23d4af37' text-anchor='middle'>D</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%230a0a0a' width='180' height='180'/><text x='90' y='135' font-size='100' font-weight='bold' fill='%23d4af37' text-anchor='middle'>D</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <div class="header">
+            <h1>DISCIPLINE</h1>
+            <div class="header-icon" id="settingsBtn" title="Settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m2.12 2.12l4.24 4.24M1 12h6m6 0h6m-17.78 7.78l4.24-4.24m2.12-2.12l4.24-4.24"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Counter Section -->
+        <div class="counter-section">
+            <div class="counter-ring">
+                <svg viewBox="0 0 200 200">
+                    <defs>
+                        <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#d4af37;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#f0d878;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="track" cx="100" cy="100" r="90"></circle>
+                    <circle class="progress" cx="100" cy="100" r="90" id="progressRing"></circle>
+                </svg>
+                <div class="counter-content">
+                    <div class="counter-number" id="counterNumber">0</div>
+                    <div class="counter-label" id="counterLabel">Days</div>
+                </div>
+            </div>
+            
+            <!-- Stats Row -->
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-value" id="currentStreak">0</div>
+                    <div class="stat-label">Current Streak</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="bestStreak">0</div>
+                    <div class="stat-label">Best Streak</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="totalDays">0</div>
+                    <div class="stat-label">Total Days</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quote Section -->
+        <div class="quote-section">
+            <div class="quote-card">
+                <div class="quote-text" id="quoteText">"The only way to do great work is to love what you do."</div>
+                <div class="quote-author" id="quoteAuthor">— Steve Jobs</div>
+            </div>
+        </div>
+
+        <!-- Check-in Button -->
+        <div class="checkin-section">
+            <button class="checkin-btn" id="checkinBtn">✓ Check In Today</button>
+        </div>
+
+        <!-- Calendar Section -->
+        <div class="calendar-section">
+            <div class="section-title">Calendar</div>
+            <div class="calendar-card">
+                <div class="calendar-header">
+                    <div class="calendar-month" id="calendarMonth">January 2024</div>
+                    <div class="calendar-nav">
+                        <button id="prevMonth">‹</button>
+                        <button id="nextMonth">›</button>
+                    </div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+                <div class="calendar-legend">
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #15803d;"></div>
+                        <span>Completed</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #991b1b;"></div>
+                        <span>Missed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <div class="section-title">Weekly Performance</div>
+            <div class="chart-card">
+                <div class="chart-title">This Week</div>
+                <div class="bar-chart" id="weekChart"></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">This Month</div>
+                <div class="bar-chart" id="monthChart"></div>
+            </div>
+        </div>
+
+        <!-- Badges Section -->
+        <div class="badges-section">
+            <div class="section-title">Milestones</div>
+            <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+
+        <!-- Urge Mode Button -->
+        <div class="urge-section">
+            <button class="urge-btn" id="urgeBtn">
+                <span>🆘</span>
+                <span>Urge Mode</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Settings</div>
+            </div>
+            <div class="modal-content">
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Notifications</div>
+                        <div class="settings-desc">Daily reminders</div>
+                    </div>
+                    <div class="toggle" id="notificationToggle"></div>
+                </div>
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Urge Timer</div>
+                        <div class="settings-desc">Duration (minutes)</div>
+                    </div>
+                    <input type="number" id="urgeTimer" class="time-input" min="1" max="60" value="5">
+                </div>
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Daily Goal Time</div>
+                        <div class="settings-desc">When to check in</div>
+                    </div>
+                    <input type="time" id="dailyGoalTime" class="time-input" value="09:00">
+                </div>
+                <button class="danger-btn" id="resetBtn">Reset All Data</button>
+            </div>
+            <button class="modal-close" id="closeSettings">Close</button>
+        </div>
+    </div>
+
+    <!-- Urge Mode Modal -->
+    <div class="modal-overlay" id="urgeModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Urge Mode</div>
+                <div class="modal-subtitle">Stay Strong 💪</div>
+            </div>
+            <div class="timer-display" id="timerDisplay">5:00</div>
+            <div class="timer-bar">
+                <div class="timer-progress" id="timerProgress"></div>
+            </div>
+            <div class="urge-actions" id="urgeActions">
+                <div class="urge-action" id="breatheAction">
+                    <div class="urge-action-icon">🫁</div>
+                    <div class="urge-action-text">Take 5 Deep Breaths</div>
+                </div>
+                <div class="urge-action" id="waterAction">
+                    <div class="urge-action-icon">💧</div>
+                    <div class="urge-action-text">Drink Water</div>
+                </div>
+                <div class="urge-action" id="exerciseAction">
+                    <div class="urge-action-icon">💪</div>
+                    <div class="urge-action-text">Do 10 Push-ups</div>
+                </div>
+                <div class="urge-action" id="walkAction">
+                    <div class="urge-action-icon">🚶</div>
+                    <div class="urge-action-text">Take a Walk</div>
+                </div>
+            </div>
+            <button class="modal-close" id="closeUrge">Done</button>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Reset Data?</div>
+            </div>
+            <div class="modal-content">
+                <p style="color: var(--text-dim); margin: 20px 0; line-height: 1.6;">This will permanently delete all your progress, streaks, and data. This action cannot be undone.</p>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="modal-close" id="cancelReset" style="flex: 1; border-color: #333;">Cancel</button>
+                <button class="danger-btn" id="confirmReset" style="flex: 1; margin: 0;">Reset All</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
